@@ -15,4 +15,19 @@ Replay of 7,600 AG News test predictions. Each model sends its lowest scores to 
 
 Random expectation = review count × overall error rate. Routing an error does not guarantee an editor fixes it. These are batch rankings, not calibrated probabilities or production thresholds. Validate any chosen policy on new articles.
 
+## Topic breakdown at 10% review capacity
+
+Each model has one queue across all topics. The breakdown uses dataset labels after ranking. Automatic decisions are predictions that bypass review.
+
+| Model | Dataset topic | Reviewed | Errors routed / total errors | Errors missed / automatic decisions |
+|---|---|---:|---:|---:|
+| tfidf | World | 169 | 72 / 217 | 145 / 1731 |
+| tfidf | Sports | 112 | 46 / 61 | 15 / 1788 |
+| tfidf | Business | 232 | 104 / 274 | 170 / 1668 |
+| tfidf | Science and Technology | 247 | 97 / 229 | 132 / 1653 |
+| minilm | World | 174 | 72 / 220 | 148 / 1726 |
+| minilm | Sports | 82 | 29 / 52 | 23 / 1818 |
+| minilm | Business | 269 | 123 / 284 | 161 / 1631 |
+| minilm | Science and Technology | 235 | 95 / 278 | 183 / 1665 |
+
 Reproduce from the repository root with `python review_queue.py`.
