@@ -2,7 +2,7 @@
 
 A local app that sorts English news into World, Sports, Business, or Science and Technology. Paste a headline or short article to compare two classifiers, or try an article from AG News.
 
-This is a portfolio project covering text classification, model comparison and error analysis. It is useful as a small prototype for organising a news collection, rather than a finished editorial system.
+Which stories should an editor check first? On 7,600 AG News articles, each model put 319 mistakes in its 760 lowest-confidence predictions. The remaining error rates differed by topic. See the [editorial review breakdown](reports/editorial_review.md).
 
 ![News classifier running locally with an AG News article](docs/images/classifier.png)
 
