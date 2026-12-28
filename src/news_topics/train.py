@@ -103,7 +103,6 @@ def train(root, limit=20000):
         if score > best_score:
             best_minilm, best_score = model, score
     joblib.dump(best_minilm, root / "models/minilm_classifier.joblib")
-    # Neither classifier is refitted or selected using the test labels.
     test_embeddings = cached_embeddings(test, encoder, root, "test", identity)
     probabilities = {"tfidf": best_baseline.predict_proba(test.text),
                      "minilm": best_minilm.predict_proba(test_embeddings)}
@@ -143,7 +142,7 @@ def train(root, limit=20000):
                                    "model_score": float(row[f"{name}_score"])})
     pd.DataFrame(error_rows).to_csv(reports / "errors.csv", index=False)
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-    for ax, (name, result) in zip(axes, results.items()):
+    for ax, (name, result) in zip(axes, results.items(), strict=True):
         matrix = np.array(result["confusion_matrix"])
         ax.imshow(matrix, cmap="Blues")
         for (i, j), value in np.ndenumerate(matrix):
