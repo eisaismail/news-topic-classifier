@@ -43,7 +43,7 @@ class Predictor:
         for name, values in probabilities.items():
             results[name] = {"topic": LABELS[int(values.argmax())],
                              "scores": [{"topic": label, "score": float(value)}
-                                        for label, value in zip(LABELS, values)]}
+                                        for label, value in zip(LABELS, values, strict=True)]}
         return {"models": results, "agree": results["tfidf"]["topic"] == results["minilm"]["topic"],
                 "notice": "Scores are not calibrated certainty. Only four English news topics are supported."}
 
