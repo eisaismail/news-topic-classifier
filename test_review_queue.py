@@ -28,7 +28,7 @@ class ReviewTests(TestCase):
             "Business": (2, 1, 0, 0),
             "Science and Technology": (0, 0, 0, 0),
         })
-        reviewed, routed, automatic, missed = map(sum, zip(*topics.values()))
+        reviewed, routed, automatic, missed = map(sum, zip(*topics.values(), strict=True))
         self.assertEqual(summarize(rows, "m", 50),
                          (reviewed, routed, (routed + missed) * reviewed / len(rows),
                           missed / automatic))
